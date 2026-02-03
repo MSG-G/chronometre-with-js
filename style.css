@@ -1,0 +1,96 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+.container{
+    width: 400px;
+    margin: 100px auto;
+    text-align: center;
+    background-color: #f0f0f0;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+h1{
+    margin-bottom: 20px;
+    color: #333;
+}
+#display{
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: #000;
+}
+.buttons button{
+    padding: 10px 20px;
+    margin: 0 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #007BFF;
+    color: white;
+    transition: background-color 0.3s ease;
+    animation: track 0.5s;
+}
+@keyframes track {
+    from {
+        transform: scale(0.9);
+        opacity: 0.7;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+}
+.buttons button:hover{
+    background-color: #0056b3;
+}
+.buttons button:active{
+    transform: scale(0.95);
+}
+.buttons button:focus{
+    outline: none;
+}
+#resetBtn{
+    background-color: #dc3545;
+}
+#resetBtn:hover{
+    background-color: #a71d2a;
+}
+#resetBtn:active{
+    transform: scale(0.95);
+}
+#resetBtn:focus{
+    outline: none;
+}
+/* je veux que le display du chronometre fasse un zoom quand il est activer */
+#display.active{
+    animation: zoom 0.3s;
+}
+@keyframes zoom {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.1);
+    }
+}
+#display.paused{
+    animation: shake 0.3s;
+}
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
